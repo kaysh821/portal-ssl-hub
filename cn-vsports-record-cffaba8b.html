@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>v体育 · 运动视角的轻量化指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f9fc;
+            color: #1F3A4B;
+            line-height: 1.6;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 顶部标识 */
+        .hero-tag {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #2C7A8C;
+            border-left: 3px solid #3DA4AB;
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            color: #124352;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.05rem;
+            color: #3B5F6E;
+            max-width: 680px;
+            margin-bottom: 2.5rem;
+            background: rgba(61, 164, 171, 0.08);
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            font-weight: 400;
+        }
+
+        /* 网格卡片 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem 1.5rem;
+            box-shadow: 0 6px 16px rgba(27, 74, 85, 0.05);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            border: 1px solid rgba(61, 164, 171, 0.15);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(22, 74, 85, 0.08);
+            border-color: #3DA4AB;
+        }
+
+        .card-icon {
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #2C7A8C;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1F3A4B;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2F5566;
+        }
+
+        /* 使用建议区域（场景） */
+        .scene-block {
+            background: #e5f2f5;
+            border-radius: 28px;
+            padding: 2rem 2rem 2.2rem;
+            margin: 2.5rem 0 2rem;
+        }
+
+        .scene-block h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #094251;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scene-block h2 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #3A7282;
+        }
+
+        .scene-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            margin-top: 1.2rem;
+        }
+
+        .scene-item {
+            background: white;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem 0.5rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid rgba(61, 164, 171, 0.2);
+            color: #1F3A4B;
+        }
+
+        .scene-item span {
+            background: #3DA4AB;
+            color: white;
+            border-radius: 30px;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 2px;
+        }
+
+        .tip-box {
+            background: #d9eef2;
+            border-left: 5px solid #2C7A8C;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            margin: 2rem 0 2.8rem;
+            font-size: 0.98rem;
+        }
+
+        .tip-box strong {
+            color: #094251;
+        }
+
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 2rem;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .faq-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #b6d6de;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #1F4A5C;
+            display: flex;
+            gap: 0.4rem;
+            align-items: baseline;
+        }
+
+        .faq-q::before {
+            content: "▹";
+            color: #3DA4AB;
+        }
+
+        .faq-a {
+            color: #2E5C6E;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            padding-left: 1.2rem;
+        }
+
+        .link-sentence {
+            background: white;
+            border-radius: 100px;
+            padding: 0.4rem 1.4rem 0.4rem 1.8rem;
+            display: inline-block;
+            border: 1px solid #3DA4AB;
+            font-size: 0.95rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .link-sentence a {
+            color: #0D5C6E;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(61, 164, 171, 0.3);
+            transition: border-color 0.2s;
+        }
+
+        .link-sentence a:hover {
+            border-bottom-color: #0D5C6E;
+        }
+
+        .footer-note {
+            border-top: 1px solid #cde0e5;
+            padding-top: 1.8rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #3B6B7A;
+        }
+
+        .footer-note span {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .subhead {
+                font-size: 0.95rem;
+                padding: 0.4rem 1rem;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .faq-mini {
+                grid-template-columns: 1fr;
+            }
+            .scene-block {
+                padding: 1.5rem 1.2rem;
+            }
+            .scene-items {
+                gap: 0.6rem;
+            }
+            .link-sentence {
+                font-size: 0.9rem;
+                padding: 0.3rem 1.2rem;
+            }
+            .tip-box {
+                padding: 1rem 1rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 2.5rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="hero-tag">运动内容 · 轻量陪伴</div>
+        <h1>运动与日常之间<br>一个更从容的视角</h1>
+        <div class="subhead">v体育 · 不追求爆款，只提供值得停留的体育叙事</div>
+
+        <!-- 产品摘要 + 亮点卡片 -->
+        <div class="grid-cards">
+            <div class="card">
+                <span class="card-icon">◈</span>
+                <h3>精选视野</h3>
+                <p>从赛事解读到运动文化，内容围绕“真实体验”展开。不堆砌数据，不制造焦虑。</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">◈</span>
+                <h3>轻量化设计</h3>
+                <p>页面与内容一样克制——加载快、层级浅、聚焦于阅读本身。移动端同样舒适。</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">◈</span>
+                <h3>常看常新</h3>
+                <p>内容节奏平稳，没有过度推送。适合订阅后慢慢翻阅，也适合偶尔点开发现新角度。</p>
+            </div>
+        </div>
+
+        <!-- 使用建议 / 场景模块 (代替传统的“特点”) -->
+        <div class="scene-block">
+            <h2>适合这些时刻 <small>· 轻阅读场景</small></h2>
+            <div class="scene-items">
+                <div class="scene-item"><span>1</span> 晨间通勤 · 一篇运动随笔</div>
+                <div class="scene-item"><span>2</span> 午间放松 · 赛事看点拆解</div>
+                <div class="scene-item"><span>3</span> 晚间整理 · 运动与生活方式</div>
+                <div class="scene-item"><span>4</span> 赛前热身 · 背景故事补充</div>
+            </div>
+            <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #1F4A5C;">
+                不需要刻意预留大段时间，<a href="https://cn-vsports.com" style="color: #0C5668; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #3DA4AB;">v体育</a> 的内容篇幅通常控制在几分钟内，却往往能带来一个新鲜的观察角度。
+            </p>
+        </div>
+
+        <!-- 可信但克制的访问说明 -->
+        <div class="tip-box">
+            <strong>📌 一点说明</strong> · 网站以信息分享与兴趣延伸为初衷，所有内容均基于公开赛事与运动常识整理。不提供投注、博彩引导，也不夸大预测。适合希望理性了解体育动态的读者。
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <h2 style="font-size: 1.2rem; font-weight: 500; color: #124352; margin-bottom: 0.2rem;">你可能想了解的</h2>
+        <div class="faq-mini">
+            <div class="faq-item">
+                <div class="faq-q">内容更新频率？</div>
+                <div class="faq-a">每周 2–4 篇，视赛季与话题而定，重在质量而非数量。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">适合怎样的读者？</div>
+                <div class="faq-a">泛运动爱好者、轻度观赛者、喜欢从文化视角看体育的人。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">需要注册吗？</div>
+                <div class="faq-a">直接浏览即可，所有内容开放阅读，无强制登录。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">移动端体验如何？</div>
+                <div class="faq-a">专门适配手机与平板，排版干净，交互自然。</div>
+            </div>
+        </div>
+
+        <!-- 自然嵌入链接的句子 (不含“进入、点击”等词，且严格显示 v体育) -->
+        <div class="link-sentence">
+            🏸 如果你对运动内容的另一种表达感兴趣，或许可以试试 <a href="https://cn-vsports.com">v体育</a> —— 从赛场到日常，不那么喧闹。
+        </div>
+
+        <!-- footer -->
+        <div class="footer-note">
+            <span>基于兴趣 · 保持克制</span>
+            <span>v体育 · 视角即陪伴</span>
+        </div>
+    </div>
+</body>
+</html>
